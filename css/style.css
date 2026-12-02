@@ -1,0 +1,16 @@
+/* 全局字体与基础 */
+body {
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    color: #ddd;
+    background-color: #111;
+}
+/* 圆角按钮通用 */
+.btn {
+    border-radius: 25px;
+    padding: 10px 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.btn:hover {
+    transform: translateY(-2px);
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末日枪神 - 注册</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        *
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body
+        {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background: url('assets/images/index_Background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        body::before
+        {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        .register-container
+        {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 550px;
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 200, 100, 0.3);
+            border-radius: 12px;
+            padding: 30px 35px;
+            box-shadow: 0 0 30px rgba(0, 180, 0, 0.3);
+            color: #ddd;
+        }
+
+        .register-title
+        {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b3ff6b;
+            text-shadow: 0 0 10px #3c6;
+            text-align: center;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .form-group
+        {
+            margin-bottom: 18px;
+        }
+
+        .form-group label
+        {
+            display: block;
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="password"],
+        .form-group input[type="email"],
+        .form-group input[type="date"],
+        .form-group textarea
+        {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #4a5;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus
+        {
+            border-color: #8f6;
+            box-shadow: 0 0 10px rgba(100, 255, 100, 0.5);
+            background: rgba(10, 20, 10, 0.6);
+        }
+
+        .form-group textarea
+        {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group,
+        .checkbox-group
+        {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .radio-group label,
+        .checkbox-group label
+        {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .checkbox-group
+        {
+            gap: 12px 20px;
+        }
+
+        .btn-group
+        {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn
+        {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 1px 2px #000;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-submit
+        {
+            background: linear-gradient(135deg, #3a4, #162);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(0, 200, 0, 0.4);
+        }
+
+        .btn-submit:hover
+        {
+            background: linear-gradient(135deg, #5c6, #274);
+            box-shadow: 0 6px 20px rgba(100, 255, 100, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-reset
+        {
+            background: rgba(80, 80, 80, 0.6);
+            color: #ddd;
+            border: 1px solid #666;
+        }
+
+        .btn-reset:hover
+        {
+            background: rgba(100, 100, 100, 0.8);
+            border-color: #aaa;
+            transform: translateY(-2px);
+        }
+
+        .nav-links
+        {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a
+        {
+            background: rgba(30, 60, 30, 0.7);
+            border: 1px solid #4a5;
+            border-radius: 20px;
+            color: #c0ffc0;
+            padding: 6px 18px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            color: #fff;
+        }
+
+        .error-msg
+        {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            min-height: 20px;
+            margin-top: 5px;
+        }
+
+        .date-hint
+        {
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-top: 3px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 480px)
+        {
+            .register-container
+            {
+                padding: 20px;
+            }
+            .register-title
+            {
+                font-size: 1.5rem;
+            }
+            .btn-group
+            {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h1 class="register-title">注册幸存者身份</h1>
+        <form id="registerForm" novalidate>
+            <!-- 用户名 -->
+            <div class="form-group">
+                <label for="username">用户名</label>
+                <input type="text" id="username" name="username" placeholder="最长10个字符" maxlength="10" required>
+            </div>
+
+            <!-- 密码 -->
+            <div class="form-group">
+                <label for="password">密码</label>
+                <input type="password" id="password" name="password" placeholder="1-6位数字" maxlength="6" pattern="\d{1,6}" required>
+            </div>
+
+            <!-- 确认密码 -->
+            <div class="form-group">
+                <label for="confirmPassword">确认密码</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="再次输入密码" maxlength="6" pattern="\d{1,6}" required>
+            </div>
+
+            <!-- 性别 -->
+            <div class="form-group">
+                <label>性别</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="男" required> 男</label>
+                    <label><input type="radio" name="gender" value="女"> 女</label>
+                </div>
+            </div>
+
+            <!-- 出生日期（点击即可弹出日历选择器） -->
+            <div class="form-group">
+                <label for="birthday">出生日期</label>
+                <input type="date" id="birthday" name="birthday" required>
+                <div class="date-hint">点击输入框右侧日历图标或直接输入日期（格式：年-月-日）</div>
+            </div>
+
+            <!-- 个人兴趣（复选） -->
+            <div class="form-group">
+                <label>个人兴趣（至少选3项）</label>
+                <div class="checkbox-group" id="interestsGroup">
+                    <label><input type="checkbox" name="interests" value="射击游戏"> 射击游戏</label>
+                    <label><input type="checkbox" name="interests" value="末日生存"> 末日生存</label>
+                    <label><input type="checkbox" name="interests" value="军事武器"> 军事武器</label>
+                    <label><input type="checkbox" name="interests" value="科幻电影"> 科幻电影</label>
+                    <label><input type="checkbox" name="interests" value="健身运动"> 健身运动</label>
+                    <label><input type="checkbox" name="interests" value="文学"> 文学</label>
+                    <label><input type="checkbox" name="interests" value="摄影"> 摄影</label>
+                    <label><input type="checkbox" name="interests" value="音乐剧"> 音乐剧</label>
+                    <label><input type="checkbox" name="interests" value="游泳"> 游泳</label>
+                    <label><input type="checkbox" name="interests" value="跳舞"> 跳舞</label>
+                    <label><input type="checkbox" name="interests" value="电子竞技"> 电子竞技</label>
+                    <label><input type="checkbox" name="interests" value="综合格斗"> 综合格斗</label>
+                </div>
+            </div>
+
+            <!-- 个人邮箱 -->
+            <div class="form-group">
+                <label for="email">个人邮箱</label>
+                <input type="email" id="email" name="email" placeholder="example@mail.com" required>
+            </div>
+
+            <!-- 个人简介 -->
+            <div class="form-group">
+                <label for="bio">个人简介</label>
+                <textarea id="bio" name="bio" placeholder="简单介绍一下自己..." rows="3"></textarea>
+            </div>
+
+            <!-- 错误提示 -->
+            <div class="error-msg" id="formError"></div>
+
+            <!-- 提交与重置按钮 -->
+            <div class="btn-group">
+                <button type="submit" class="btn btn-submit">注册</button>
+                <button type="reset" class="btn btn-reset">重置</button>
+            </div>
+        </form>
+
+        <!-- 返回导航 -->
+        <div class="nav-links">
+            <a href="login.html">← 返回登录</a>
+            <a href="index.html">🏠 返回主页</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('registerForm');
+        const errorEl = document.getElementById('formError');
+
+        // 注册表单提交
+        form.addEventListener('submit', function(e)
+        {
+            e.preventDefault();
+            errorEl.textContent = '';
+
+            // 获取表单值
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            const birthday = document.getElementById('birthday').value;
+            const email = document.getElementById('email').value.trim();
+            const bio = document.getElementById('bio').value.trim();
+
+            // 校验兴趣选中至少3项
+            const interestCheckboxes = document.querySelectorAll('input[name="interests"]:checked');
+            if (interestCheckboxes.length < 3)
+            {
+                errorEl.textContent = '个人兴趣至少选择3项';
+                return;
+            }
+
+            // 校验密码和确认密码一致
+            if (password !== confirmPassword)
+            {
+                errorEl.textContent = '两次输入的密码不一致';
+                return;
+            }
+
+            // 读取现有用户列表
+            let users = JSON.parse(localStorage.getItem('doomSurvivorUsers') || '[]');
+
+            // 检查用户名是否已存在（包括预设账户）
+            if (username === 'html5kc' || users.some(u => u.username === username))
+            {
+                errorEl.textContent = '该用户名已被注册，请更换';
+                return;
+            }
+
+            // 构建用户对象
+            const newUser = 
+            {
+                username: username,
+                password: password,
+                gender: gender ? gender.value : '',
+                birthday: birthday,
+                interests: Array.from(interestCheckboxes).map(cb => cb.value),
+                email: email,
+                bio: bio,
+                registeredAt: new Date().toISOString()
+            };
+
+            // 存入localStorage
+            users.push(newUser);
+            localStorage.setItem('doomSurvivorUsers', JSON.stringify(users));
+
+            alert('注册成功！即将跳转至登录页。');
+            window.location.href = 'login.html';
+        });
+
+        // 重置时清除错误
+        form.addEventListener('reset', function()
+        {
+            errorEl.textContent = '';
+        });
+    </script>
+</body>
+</html>

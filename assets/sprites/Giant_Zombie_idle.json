@@ -1,0 +1,20 @@
+{"frames": {
+
+"0001.png":
+{
+	"frame": {"x":0,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "Giant_Zombie_idle.png",
+	"format": "RGBA8888",
+	"size": {"w":1080,"h":720},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:0de217b4f67852683d32a3c380ba9007:79a8acc48eb4ab5b62406b15bed8139d:3afb3b42a3dc4bd1ed04122b06cda95b$"
+}
+}

@@ -1,0 +1,20 @@
+{"frames": {
+
+"0001.png":
+{
+	"frame": {"x":0,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "Regular_zombie_idle.png",
+	"format": "RGBA8888",
+	"size": {"w":1080,"h":720},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:7e3ef0fd0372ad2c1b587654737f3389:2bd434797e3c2cbd7a7c89c5682c1ed5:71c04ac4bbede1c45e879ca8790b33e2$"
+}
+}

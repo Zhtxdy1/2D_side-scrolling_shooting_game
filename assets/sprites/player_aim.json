@@ -1,0 +1,20 @@
+{"frames": {
+
+"aim.png":
+{
+	"frame": {"x":0,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "player_aim.png",
+	"format": "RGBA8888",
+	"size": {"w":1080,"h":720},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:42d22223ad360c82ebb5be8a06a41501:b06c3006526b9001f2a822a9aca2d805:3ce573332c73e053e99c504e3d3afb0a$"
+}
+}

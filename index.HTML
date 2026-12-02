@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末日枪神 - 主页</title>
+    <!-- 引入外部样式表 -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ========== 全局样式（部分将移至style.css） ========== */
+        *
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body
+        {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background: url('assets/images/index_Background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            position: relative;
+            color: #ddd;
+        }
+
+        /* 暗色遮罩增强文字对比度 */
+        body::before
+        {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        /* ========== 主容器 ========== */
+        .main-wrapper
+        {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== 顶部导航（响应式） ========== */
+        .header
+        {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(80, 160, 80, 0.4);
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0, 150, 0, 0.3);
+        }
+
+        .logo-area
+        {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo-img
+        {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 8px #5a5);
+        }
+
+        .site-title
+        {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b3ff6b;
+            text-shadow: 0 0 12px #3c6;
+            letter-spacing: 2px;
+        }
+
+        .current-date
+        {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-left: 15px;
+            padding: 4px 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            border: 1px solid #3a4;
+        }
+
+        /* 导航链接 */
+        .nav-links
+        {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-links a
+        {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(30, 60, 30, 0.7);
+            border: 1px solid #4a5;
+            border-radius: 25px;
+            color: #c0ffc0;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 15px #4a4;
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .nav-links .active
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 10px #4a4;
+        }
+
+        /* 用户状态 */
+        .user-status
+        {
+            color: #cfc;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn
+        {
+            background: rgba(100, 40, 40, 0.7);
+            border-color: #a44;
+            color: #fcc;
+        }
+
+        .logout-btn:hover
+        {
+            background: #6a2a2a;
+            border-color: #f66;
+            box-shadow: 0 0 15px #a44;
+        }
+
+        /* ========== 内容展示区 ========== */
+        .content-section
+        {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(80, 160, 80, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            flex: 1;
+            box-shadow: 0 0 20px rgba(0, 100, 0, 0.3);
+        }
+
+        .section-title
+        {
+            font-size: 1.6rem;
+            color: #b3ff6b;
+            text-shadow: 0 0 8px #3c6;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3a4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .game-intro
+        {
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+            color: #ccc;
+            text-indent: 2em;
+        }
+
+        /* 截图轮播容器 */
+        .carousel
+        {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 8px;
+            border: 2px solid #3a4;
+            box-shadow: 0 0 15px rgba(0, 200, 0, 0.3);
+            aspect-ratio: 16 / 9;
+            background: #111;
+        }
+
+        .carousel-inner
+        {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-item
+        {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a1a;
+            color: #888;
+            font-size: 1.4rem;
+            position: relative;
+        }
+
+        .carousel-item img
+        {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder-text
+        {
+            position: absolute;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 20px;
+            border-radius: 20px;
+            color: #8f8;
+        }
+
+        /* 轮播控制按钮 */
+        .carousel-btn
+        {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #4a5;
+            color: #b3ff6b;
+            font-size: 2rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .carousel-btn:hover
+        {
+            background: #2d5a2d;
+            box-shadow: 0 0 12px #4a4;
+        }
+
+        .prev-btn
+        {
+            left: 10px;
+        }
+
+        .next-btn
+        {
+            right: 10px;
+        }
+
+        .carousel-dots
+        {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 2;
+        }
+
+        .dot
+        {
+            width: 10px;
+            height: 10px;
+            background: #666;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: 1px solid #4a5;
+        }
+
+        .dot.active
+        {
+            background: #b3ff6b;
+            box-shadow: 0 0 6px #3c6;
+        }
+
+        /* ========== 响应式布局 ========== */
+        @media (max-width: 768px)
+        {
+            .header
+            {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .logo-area
+            {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+
+            .current-date
+            {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+
+            .nav-links
+            {
+                justify-content: center;
+            }
+
+            .user-status
+            {
+                justify-content: center;
+                margin-right: 0;
+                margin-bottom: 8px;
+            }
+
+            .site-title
+            {
+                font-size: 1.5rem;
+            }
+
+            .carousel-btn
+            {
+                width: 32px;
+                height: 32px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-wrapper">
+        <!-- 顶部导航区域 -->
+        <header class="header">
+            <div class="logo-area">
+                <img src="assets/images/logo.png" alt="末日枪神Logo" class="logo-img">
+                <span class="site-title">末日枪神</span>
+                <span class="current-date" id="currentDate"></span>
+            </div>
+            <div class="nav-links">
+                <span class="user-status" id="userStatus">👤 加载中...</span>
+                <a href="register.html">注册</a>
+                <a href="feature.html">特色内容</a>
+                <a href="theme.html">主题介绍</a>
+                <a href="#" class="logout-btn" id="logoutBtn">退出</a>
+            </div>
+        </header>
+
+        <!-- 内容展示区 -->
+        <main class="content-section">
+            <h2 class="section-title">🎮 游戏简介</h2>
+            <p class="game-intro">
+                公元2045年，丧尸病毒席卷全球，城市沦为死域。你是一名身手不凡的幸存者，手持改装M4A1，在废墟中杀出一条血路。
+                《末日枪神》是一款2D横版射击游戏，玩家将操控火柴人战士，利用精湛的枪法与灵活走位，抵御源源不断的丧尸狂潮。
+                收集弹药、解锁强力武器，挑战极限高分，拯救人类最后的希望！准备好扣动扳机了吗？
+            </p>
+
+            <h2 class="section-title">📸 精彩截图</h2>
+            <div class="carousel" id="screenshotCarousel">
+                <div class="carousel-inner" id="carouselInner">
+                    <!-- 截图1 -->
+                    <div class="carousel-item">
+                        <img src="assets/images/激烈巷战.png" alt="激烈巷战">
+                    </div>
+                    <!-- 截图2 -->
+                    <div class="carousel-item">
+                        <img src="assets/images/BOSS对决.png" alt="BOSS对决">
+                    </div>
+                </div>
+                <button class="carousel-btn prev-btn" id="prevBtn">❮</button>
+                <button class="carousel-btn next-btn" id="nextBtn">❯</button>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+
+       //  ========== 登录状态管理 ==========
+    (function()
+    {
+        const currentUser = localStorage.getItem('currentUser');
+        const userStatusEl = document.getElementById('userStatus');
+
+        // 未登录则重定向到登录页
+        if (!currentUser)
+        {
+            window.location.href = 'login.html';
+            return;
+        }
+
+        // 显示当前用户名
+        if (userStatusEl)
+        {
+            userStatusEl.textContent = '👤 ' + currentUser;
+        }
+
+        // 退出登录
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn)
+        {
+            logoutBtn.addEventListener('click', function(e)
+            {
+             e.preventDefault();
+             localStorage.removeItem('currentUser');
+             window.location.href = 'login.html';
+            });
+        }
+    })();
+
+        // 动态显示日期
+        function updateDate()
+        {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+        updateDate();
+
+        // 简易截图轮播逻辑
+        const carouselInner = document.getElementById('carouselInner');
+        const items = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentIndex = 0;
+        const totalItems = items.length;
+
+        // 生成指示点
+        for (let i = 0; i < totalItems; i++)
+        {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.dataset.index = i;
+            dot.addEventListener('click', function()
+            {
+                goToSlide(parseInt(this.dataset.index));
+            });
+            dotsContainer.appendChild(dot);
+        }
+
+        function goToSlide(index)
+        {
+            currentIndex = index;
+            carouselInner.style.transform = `translateX(-${currentIndex * 100}%)`;
+            document.querySelectorAll('.dot').forEach((d, i) =>
+            {
+                d.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        prevBtn.addEventListener('click', () =>
+        {
+            currentIndex = (currentIndex === 0) ? totalItems - 1 : currentIndex - 1;
+            goToSlide(currentIndex);
+        });
+
+        nextBtn.addEventListener('click', () =>
+        {
+            currentIndex = (currentIndex === totalItems - 1) ? 0 : currentIndex + 1;
+            goToSlide(currentIndex);
+        });
+
+        // 自动轮播（可选，5秒切换）
+        setInterval(() =>
+        {
+            currentIndex = (currentIndex + 1) % totalItems;
+            goToSlide(currentIndex);
+        }, 5000);
+    </script>
+</body>
+</html>

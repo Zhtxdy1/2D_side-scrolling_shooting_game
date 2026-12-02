@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末日枪神 - 特色内容</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 引入视频控制脚本 -->
+    <script src="js/video-control.js" defer></script>
+    <style>
+        *
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 定义服务器字体 */
+        @font-face
+        {
+            font-family: 'GameArchiveFont';
+            src: url('assets/fonts/hanchanzhengkaiti.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        body
+        {
+            font-family: 'GameArchiveFont', 'Arial', 'Microsoft YaHei', sans-serif;
+            background: url('assets/images/index_Background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            position: relative;
+            color: #ddd;
+        }
+
+        body::before
+        {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        .page-wrapper
+        {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== 顶部导航（与主页完全一致） ========== */
+        .header
+        {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(80, 160, 80, 0.4);
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0, 150, 0, 0.3);
+        }
+
+        .logo-area
+        {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo-img
+        {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 8px #5a5);
+        }
+
+        .site-title
+        {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b3ff6b;
+            text-shadow: 0 0 12px #3c6;
+            letter-spacing: 2px;
+        }
+
+        .current-date
+        {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-left: 15px;
+            padding: 4px 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            border: 1px solid #3a4;
+        }
+
+        .nav-links
+        {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-links a,
+        .nav-links .logout-btn
+        {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(30, 60, 30, 0.7);
+            border: 1px solid #4a5;
+            border-radius: 25px;
+            color: #c0ffc0;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links .logout-btn:hover
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 15px #4a4;
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .user-status
+        {
+            color: #cfc;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 5px;
+        }
+
+        /* ========== 主体布局（响应式左右结构） ========== */
+        .main-content
+        {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+
+        /* 左侧边栏 */
+        .sidebar
+        {
+            width: 200px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar a
+        {
+            display: block;
+            padding: 15px 10px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #3a4;
+            border-radius: 10px;
+            color: #cfc;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a:hover
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 15px #4a4;
+            transform: scale(1.02);
+            color: #fff;
+        }
+
+        .sidebar a.active
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 12px #4a4;
+            color: #fff;
+        }
+
+        /* 右侧内容区 */
+        .content-panel
+        {
+            flex: 1;
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(80, 160, 80, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+            min-height: 400px;
+        }
+
+        .tab-content
+        {
+            display: none;
+        }
+
+        .tab-content.active
+        {
+            display: block;
+        }
+
+        /* 游戏试玩占位 */
+        .game-placeholder
+        {
+            text-align: center;
+            padding: 50px 20px;
+            color: #aaa;
+            font-size: 1.2rem;
+        }
+
+        /* 视频自定义控制条 */
+        .video-container
+        {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .video-container video
+        {
+            width: 100%;
+            border-radius: 8px;
+            border: 2px solid #3a4;
+        }
+
+        .custom-controls
+        {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 8px;
+            flex-wrap: wrap;
+        }
+
+        .custom-controls button
+        {
+            background: #2d5a2d;
+            border: 1px solid #4a5;
+            color: #cfc;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .custom-controls button:hover
+        {
+            background: #4a4;
+            color: white;
+        }
+
+        .custom-controls input[type="range"]
+        {
+            width: 100px;
+            accent-color: #4a4;
+        }
+
+        .custom-controls span
+        {
+            color: #cfc;
+            font-size: 0.9rem;
+        }
+
+        /* 游戏内容档案字体应用 */
+        .archive-text
+        {
+            font-family: 'GameArchiveFont', 'Microsoft YaHei', sans-serif;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .archive-text h3
+        {
+            color: #b3ff6b;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #3a4;
+            padding-bottom: 5px;
+        }
+
+        .archive-text .placeholder
+        {
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 3px solid #4a5;
+        }
+
+        /* 响应式：小屏幕下侧边栏转为横向 */
+        @media (max-width: 768px)
+        {
+            .header
+            {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .logo-area
+            {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            .nav-links
+            {
+                justify-content: center;
+            }
+            .main-content
+            {
+                flex-direction: column;
+            }
+            .sidebar
+            {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+            }
+            .sidebar a
+            {
+                flex: 1 1 auto;
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            .content-panel
+            {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo-area">
+                <img src="assets/images/logo.png" alt="末日枪神Logo" class="logo-img">
+                <span class="site-title">末日枪神</span>
+                <span class="current-date" id="currentDate"></span>
+            </div>
+            <div class="nav-links">
+                <span class="user-status" id="userStatus">👤 加载中...</span>
+                <a href="index.html">主页</a>
+                <a href="register.html">注册</a>
+                <a href="theme.html">主题介绍</a>
+                <a href="#" class="logout-btn" id="logoutBtn">退出</a>
+            </div>
+        </header>
+
+        <!-- 主体内容 -->
+        <div class="main-content">
+            <!-- 左侧侧边栏菜单 -->
+            <nav class="sidebar" id="sidebarMenu">
+                <a href="#" data-tab="game" class="active">🎮 游戏试玩</a>
+                <a href="#" data-tab="video">🎬 宣传视频</a>
+                <a href="#" data-tab="archive">📋 游戏内容档案</a>
+            </nav>
+
+            <!-- 右侧展示区 -->
+            <div class="content-panel">
+                <!-- 游戏试玩 -->
+                <div id="tab-game" class="tab-content active" style="position:relative;">
+                    <canvas id="gameCanvas" width="1080" height="720" style="background:#111; display:none; margin:0 auto; border:2px solid #3a4;"></canvas>
+                    <!-- 开始游戏面板 -->
+                    <div id="gameStartPanel" style="position:absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                        <h2 style="color:#b3ff6b; text-shadow:0 0 10px #3c6; margin-bottom:30px;">末日枪神</h2>
+                        <button id="startGameBtn" style="padding:15px 40px; font-size:1.3rem; background:#2d5a2d; border:2px solid #8f6; color:#fff; border-radius:30px; cursor:pointer; transition:0.3s; font-weight:bold; letter-spacing:2px;">开 始 游 戏</button>
+                    </div>
+                </div>
+
+                <!-- 宣传视频 -->
+                <div id="tab-video" class="tab-content">
+                    <h2 style="color:#b3ff6b; margin-bottom:15px;">🎬 游戏宣传视频</h2>
+                    <div class="video-container">
+                        <!-- 视频源先用占位符，src待替换为实机录制视频 -->
+                        <video id="mainVideo" width="100%" poster="assets/images/video-poster.png">
+                            <source src="video/宣传视频.mp4" type="video/mp4">
+                            您的浏览器不支持视频播放。
+                        </video>
+                        <!-- 自定义控制面板 -->
+                        <div class="custom-controls" id="customControls">
+                            <button id="playPauseBtn">▶ 播放</button>
+                            <button id="rewindBtn">⏪ 快退</button>
+                            <button id="forwardBtn">⏩ 快进</button>
+                            <span>音量</span>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.7">
+                            <span id="currentTimeDisplay">00:00</span> / <span id="durationDisplay">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 游戏内容档案 -->
+                <div id="tab-archive" class="tab-content archive-text">
+                    <h2>📋 游戏内容档案</h2>
+                    <div class="placeholder">
+                        <h3>🔫 主角武器</h3>
+                        <p>武器1：M4A1 突击步枪 —— 基础连射武器，伤害中等，弹匣30发。</p>
+                    </div>
+                    <div class="placeholder">
+                        <h3>🧪 道具系统</h3>
+                        <p>医疗包：恢复25点生命值。</p>
+                        <p>弹药箱：补充60发武器弹药。</p>
+                        <p>力量药剂：1分钟内将武器伤害提升至34/发。</p>
+                    </div>
+                    <div class="placeholder">
+                        <h3>🧟 丧尸类型</h3>
+                        <p>普通丧尸：移动缓慢，生命值低。</p>
+                        <p>奔跑丧尸：速度快,血量较低。</p>
+                        <p>巨型丧尸：生命值极高，攻击范围大。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 登录状态检测（与主页一致）
+        (function()
+        {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser)
+            {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('userStatus').textContent = '👤 ' + currentUser;
+
+            document.getElementById('logoutBtn').addEventListener('click', function(e)
+            {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            });
+        })();
+
+        // 动态日期
+        function updateDate()
+        {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+        updateDate();
+
+        // 选项卡切换逻辑
+        const sidebarLinks = document.querySelectorAll('#sidebarMenu a');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        sidebarLinks.forEach(link =>
+        {
+            link.addEventListener('click', function(e)
+            {
+                e.preventDefault();
+                // 移除所有active类
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+
+                // 激活当前
+                this.classList.add('active');
+                const tabId = 'tab-' + this.dataset.tab;
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+    </script>
+
+    <!-- 新增：游戏脚本 -->
+    <script type="module" src="js/game.js"></script>
+
+</body>
+</html>

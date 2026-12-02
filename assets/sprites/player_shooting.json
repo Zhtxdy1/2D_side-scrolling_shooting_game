@@ -1,0 +1,44 @@
+{"frames": {
+
+"0001.png":
+{
+	"frame": {"x":0,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+},
+"0002.png":
+{
+	"frame": {"x":1080,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+},
+"0003.png":
+{
+	"frame": {"x":2160,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+},
+"0004.png":
+{
+	"frame": {"x":3240,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "player_shoot.png",
+	"format": "RGBA8888",
+	"size": {"w":4320,"h":720},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:f74da001a84ace091eaf22ab1f4b9852:a793f3940b0fe2520505249d38eeb83f:05acd148dc952fbd51001b845f6562ce$"
+}
+}

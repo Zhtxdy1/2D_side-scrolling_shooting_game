@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末日枪神 - 登录</title>
+    <style>
+        /*  全局与背景 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body 
+        {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background: url('assets/images/login_Background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* 末世氛围叠加层 */
+            position: relative;
+        }
+
+        /* 暗色半透明遮罩，增加文字可读性 */
+        body::before 
+        {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 0;
+        }
+
+        /*  登录卡片  */
+        .login-container 
+        {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 400px;
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 200, 100, 0.3);
+            border-radius: 12px;
+            padding: 35px 30px;
+            box-shadow: 0 0 30px rgba(0, 180, 0, 0.3);
+            text-align: center;
+        }
+
+        /* 游戏标题 */
+        .game-title 
+        {
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: #b3ff6b;
+            text-shadow: 0 0 10px #3c6, 0 0 20px #3c6;
+            margin-bottom: 25px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* 输入组 */
+        .input-group 
+        {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label 
+        {
+            display: block;
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        .input-group input 
+        {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #4a5;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-group input:focus
+         {
+            border-color: #8f6;
+            box-shadow: 0 0 12px rgba(100, 255, 100, 0.5);
+            background: rgba(10, 20, 10, 0.8);
+        }
+
+        /* 按钮 */
+        .login-btn 
+        {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #3a4, #162);
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            text-shadow: 0 1px 2px #000;
+            box-shadow: 0 4px 15px rgba(0, 200, 0, 0.4);
+        }
+
+        .login-btn:hover 
+        {
+            background: linear-gradient(135deg, #5c6, #274);
+            box-shadow: 0 6px 20px rgba(100, 255, 100, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* 错误提示 */
+        .error-msg 
+        {
+            color: #ff6b6b;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            min-height: 20px;
+            text-shadow: 0 0 5px red;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 480px) 
+        {
+            .login-container 
+            {
+                padding: 25px 20px;
+            }
+            .game-title 
+            {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1 class="game-title">用户登陆</h1>
+        <form id="loginForm" novalidate>
+            <div class="input-group">
+                <label for="username">账 号</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="请输入用户名" 
+                    maxlength="10" 
+                    required 
+                    autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label for="password">密 码</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="6位数字密码" 
+                    maxlength="6" 
+                    pattern="\d{1,6}" 
+                    required 
+                    autocomplete="off">
+            </div>
+            <button type="submit" class="login-btn">登 录</button>
+            <div class="error-msg" id="errorMsg"></div>
+        </form>
+    </div>
+
+    <script>
+        // 预设账户
+const VALID_USERNAME = 'html5kc';
+const VALID_PASSWORD = '123456';
+
+const loginForm = document.getElementById('loginForm');
+const errorMsg = document.getElementById('errorMsg');
+
+loginForm.addEventListener('submit', function(e)
+{
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+
+    errorMsg.textContent = '';
+
+    // 基本格式校验
+    if (username.length === 0)
+    {
+        errorMsg.textContent = '请输入用户名';
+        return;
+    }
+    if (username.length > 10)
+    {
+        errorMsg.textContent = '用户名不能超过10个字符';
+        return;
+    }
+
+    const passwordRegex = /^\d{1,6}$/;
+    if (!passwordRegex.test(password))
+    {
+        errorMsg.textContent = '密码必须为1-6位数字';
+        return;
+    }
+
+    // 先检查预设账户
+    if (username === VALID_USERNAME && password === VALID_PASSWORD)
+    {
+        localStorage.setItem('currentUser', username);  
+        alert('登录成功！欢迎回来，' + username + '！');
+        window.location.href = 'index.html';
+        return;
+    }
+
+    // 再检查本地注册账户
+    const users = JSON.parse(localStorage.getItem('doomSurvivorUsers') || '[]');
+    const foundUser = users.find(u => u.username === username && u.password === password);
+    if (foundUser)
+    {
+        localStorage.setItem('currentUser', username);  
+        alert('登录成功！欢迎回来，' + username + '！');
+        window.location.href = 'index.html';
+        return;
+    }
+
+    // 验证失败
+    errorMsg.textContent = '账号或密码错误';
+});
+
+        // 实时清除错误提示（提升体验）
+        document.getElementById('username').addEventListener('input', () => errorMsg.textContent = '');
+        document.getElementById('password').addEventListener('input', () => errorMsg.textContent = '');
+    </script>
+</body>
+</html>

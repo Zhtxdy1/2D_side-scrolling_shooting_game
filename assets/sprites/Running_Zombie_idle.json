@@ -1,0 +1,20 @@
+{"frames": {
+
+"0001.png":
+{
+	"frame": {"x":0,"y":0,"w":1080,"h":720},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1080,"h":720},
+	"sourceSize": {"w":1080,"h":720}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "Running_Zombie_idle.png",
+	"format": "RGBA8888",
+	"size": {"w":1080,"h":720},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:d619452e1930da89ffa02afe5d76665a:e06e14ad223a786772a6417d33e844ff:c647c2bb9fe33806d1289a4a2944ebfd$"
+}
+}

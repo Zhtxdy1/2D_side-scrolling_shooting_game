@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末日枪神 - 主题介绍</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        *
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body
+        {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background: url('assets/images/index_Background.png') no-repeat center center fixed;
+            background-size: cover;
+            min-height: 100vh;
+            position: relative;
+            color: #ddd;
+        }
+
+        body::before
+        {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        .page-wrapper
+        {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ========== 顶部导航 ========== */
+        .header
+        {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.75);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(80, 160, 80, 0.4);
+            border-radius: 12px;
+            padding: 15px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0, 150, 0, 0.3);
+        }
+
+        .logo-area
+        {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .logo-img
+        {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 8px #5a5);
+        }
+
+        .site-title
+        {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #b3ff6b;
+            text-shadow: 0 0 12px #3c6;
+            letter-spacing: 2px;
+        }
+
+        .current-date
+        {
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-left: 15px;
+            padding: 4px 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 20px;
+            border: 1px solid #3a4;
+        }
+
+        .nav-links
+        {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-links a,
+        .nav-links .logout-btn
+        {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(30, 60, 30, 0.7);
+            border: 1px solid #4a5;
+            border-radius: 25px;
+            color: #c0ffc0;
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links .logout-btn:hover
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 15px #4a4;
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        .user-status
+        {
+            color: #cfc;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 5px;
+        }
+
+        /* ========== 主体布局 ========== */
+        .main-content
+        {
+            display: flex;
+            gap: 20px;
+            flex: 1;
+        }
+
+        .sidebar
+        {
+            width: 200px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .sidebar a
+        {
+            display: block;
+            padding: 15px 10px;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #3a4;
+            border-radius: 10px;
+            color: #cfc;
+            text-decoration: none;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a:hover
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 15px #4a4;
+            transform: scale(1.02);
+            color: #fff;
+        }
+
+        .sidebar a.active
+        {
+            background: #2d5a2d;
+            border-color: #8f6;
+            box-shadow: 0 0 12px #4a4;
+            color: #fff;
+        }
+
+        .content-panel
+        {
+            flex: 1;
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(80, 160, 80, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(6px);
+            min-height: 400px;
+            overflow: hidden;
+        }
+
+        .tab-content
+        {
+            display: none;
+            /* 动画初始状态 */
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .tab-content.active
+        {
+            display: block;
+            /* 触发动画 */
+            animation: fadeSlideIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeSlideIn
+        {
+            from
+            {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to
+            {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 主题内容文本样式 */
+        .theme-text
+        {
+            line-height: 1.9;
+            color: #ccc;
+        }
+
+        .theme-text h2
+        {
+            color: #b3ff6b;
+            margin-bottom: 20px;
+            text-shadow: 0 0 6px #3c6;
+            border-bottom: 1px solid #3a4;
+            padding-bottom: 8px;
+        }
+
+        .theme-text p
+        {
+            margin-bottom: 15px;
+            text-indent: 2em;
+        }
+
+        .theme-text .highlight
+        {
+            color: #e8ffb3;
+            font-weight: bold;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px)
+        {
+            .header
+            {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .logo-area
+            {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            .nav-links
+            {
+                justify-content: center;
+            }
+            .main-content
+            {
+                flex-direction: column;
+            }
+            .sidebar
+            {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+            }
+            .sidebar a
+            {
+                flex: 1 1 auto;
+                padding: 10px;
+                font-size: 0.9rem;
+            }
+            .content-panel
+            {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <div class="logo-area">
+                <img src="assets/images/logo.png" alt="末日枪神Logo" class="logo-img">
+                <span class="site-title">末日枪神</span>
+                <span class="current-date" id="currentDate"></span>
+            </div>
+            <div class="nav-links">
+                <span class="user-status" id="userStatus">👤 加载中...</span>
+                <a href="index.html">主页</a>
+                <a href="register.html">注册</a>
+                <a href="feature.html">特色内容</a>
+                <a href="#" class="logout-btn" id="logoutBtn">退出</a>
+            </div>
+        </header>
+
+        <!-- 主体 -->
+        <div class="main-content">
+            <!-- 左侧菜单 -->
+            <nav class="sidebar" id="sidebarMenu">
+                <a href="#" data-tab="story" class="active">📖 故事背景</a>
+                <a href="#" data-tab="character">🎖 角色介绍</a>
+                <a href="#" data-tab="dev">⚙️ 开发历程</a>
+            </nav>
+
+            <!-- 右侧内容 -->
+            <div class="content-panel">
+                <!-- 故事背景 -->
+                <div id="tab-story" class="tab-content active theme-text">
+                    <h2>📖 故事背景</h2>
+                    <p>
+                        <span class="highlight">公元2045年，生化危机全面爆发。</span>
+                        一种名为“绿瘟”的病毒从地下实验室泄漏，迅速席卷全球。感染者会在24小时内丧失理智，皮肤溃烂泛出绿色脓液，成为只知嗜血杀戮的丧尸。
+                    </p>
+                    <p>
+                        城市在三天内崩溃，军队防线被突破，文明的火光如风中残烛。幸存者们躲进废墟，为了食物、水和武器自相残杀。然而，丧尸的数量远超想象，它们白天蛰伏，夜晚成群结队狩猎活人。
+                    </p>
+                    <p>
+                        “末日枪神”——这是幸存者给<span class="highlight">那个穿梭于楼宇间的身影</span>起的外号。他从不说话，只用自己的方式清理街道。有人说他是在寻找解药，有人说他只是为了复仇。但每当枪声响起，就意味着又有一片区域重获片刻安宁。
+                    </p>
+                    <p>
+                        真相埋藏在尸山之下。最近的情报显示，“绿瘟”并非天灾，而是某个组织蓄意投放的武器化病毒。那名沉默的枪手，似乎与这个组织有着千丝万缕的联系……
+                    </p>
+                </div>
+
+                <!-- 角色介绍 -->
+                <div id="tab-character" class="tab-content theme-text">
+                    <h2>🎖 主角：灰烬（Ash）</h2>
+                    <p>
+                        <span class="highlight">本名不详，年龄约28岁，代号“灰烬”。</span>
+                        灾难前曾是一名特种部队突击手，因在一次秘密任务中违抗命令被除名。他的家人——妻子和五岁的女儿——在病毒爆发初期被困于感染区，最终未能获救。
+                    </p>
+                    <p>
+                        失去一切后，灰烬变得冷酷而麻木。他不再关心世界能否被拯救，只执着于两件事：<span class="highlight">找出制造病毒的元凶，以及杀光视野中每一个丧尸。</span>他右臂上的烧伤疤痕是那场失败的营救行动留下的印记，也让他时刻铭记自己的无能。
+                    </p>
+                    <p>
+                        但内心深处，灰烬仍残留着一丝人性。他会在安全屋里给流浪儿童留下罐头，在深夜对着破损的相片发呆。有人说他的愿望是让女儿重生，但那只是妄想。他真正希望的，或许是<span class="highlight">在倒下之前，让这个地狱般的世界至少能多存留一点光。</span>
+                    </p>
+                    <p>
+                        “如果上帝已经死了，那就让我手里的枪来审判吧。”——灰烬
+                    </p>
+                </div>
+
+                <!-- 开发历程 -->
+                <div id="tab-dev" class="tab-content theme-text">
+                    <h2>⚙️ 开发历程</h2>
+                    <p>
+                        <span class="highlight">第1阶段：选题与骨架搭建</span><br>
+                        项目选定为2D横版射击游戏《末日枪神》，从零开始规划文件结构。用HTML5搭建登录、注册、主页的响应式布局，确保移动端适配。登录校验采用localStorage本地存储用户数据，注册表单涵盖所有要求控件并实现HTML5原生校验。
+                    </p>
+                    <p>
+                        <span class="highlight">第2阶段：游戏素材制作</span><br>
+                        利用Blender三维建模渲染2D精灵图：玩家角色（行走、射击、跳跃、换弹、死亡）及三种丧尸（普通、奔跑、巨型）的全套动画，合计1000余帧。所有序列帧通过TexturePacker合成雪碧图，减小网络请求开销。
+                    </p>
+                    <p>
+                        <span class="highlight">第3阶段：游戏核心逻辑实现</span><br>
+                        采用Canvas+JavaScript实现横版射击框架：物理移动、子弹系统、敌人AI（靠近玩家攻击）、碰撞检测、伤害数值、道具掉落与使用。引入摄像机跟随机制，世界宽度扩展至三屏，实现卷轴效果。
+                    </p>
+                    <p>
+                        <span class="highlight">第4阶段：关卡与数值设计</span><br>
+                        根据得分动态调整丧尸生成策略（0-999分普通丧尸、1000-8999分混合、9000分后刷新巨型Boss）。添加医疗包、弹药箱、力量药剂三种道具，赋予不同概率和效果，并完成UI实时数据显示。
+                    </p>
+                    <p>
+                        <span class="highlight">第5阶段：音效与交互打磨</span><br>
+                        集成射击、换弹、丧尸攻击音效及循环背景音乐，增强沉浸感。开发结束统计面板，使用Canvas绘制柱状图展示击杀数、道具使用量等数据，实现数据可视化。
+                    </p>
+                    <p>
+                        <span class="highlight">第6阶段：测试与优化</span><br>
+                        全面测试登录注册流程、响应式布局断点、动画状态切换、音视频自定义控制、游戏各系统数值平衡。修复若干动画闪烁、换弹中断、道具生成边界等Bug，确保演示流畅。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 登录状态检测
+        (function()
+        {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser)
+            {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('userStatus').textContent = '👤 ' + currentUser;
+
+            document.getElementById('logoutBtn').addEventListener('click', function(e)
+            {
+                e.preventDefault();
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            });
+        })();
+
+        // 动态日期
+        function updateDate()
+        {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+        updateDate();
+
+        // 选项卡切换 + 动画触发
+        const sidebarLinks = document.querySelectorAll('#sidebarMenu a');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        sidebarLinks.forEach(link =>
+        {
+            link.addEventListener('click', function(e)
+            {
+                e.preventDefault();
+                // 移除所有active类
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                tabContents.forEach(tc =>
+                {
+                    tc.classList.remove('active');
+                    // 重置动画以便下次触发
+                    tc.style.animation = 'none';
+                    tc.offsetHeight; /* 强制重绘 */
+                    tc.style.animation = '';
+                });
+
+                // 激活当前
+                this.classList.add('active');
+                const tabId = 'tab-' + this.dataset.tab;
+                const activeTab = document.getElementById(tabId);
+                activeTab.classList.add('active');
+                // 再次应用动画
+                activeTab.style.animation = 'fadeSlideIn 0.5s ease forwards';
+            });
+        });
+    </script>
+</body>
+</html>
